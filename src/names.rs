@@ -64,7 +64,7 @@ fn parse(bytes: &[u8], column: Option<&str>) -> Result<Vec<Name>, String> {
     if lines.len() < 2 {
         return Err("expected a header and at least one tag row".into());
     }
-    let delimiter = [b'\t', b';', b','].into_iter().find(|&d| {
+    let delimiter = b"\t;,".iter().copied().find(|&d| {
         let counts: Option<Vec<usize>> = lines
             .iter()
             .map(|line| fields(line, Some(d)).ok().map(|f| f.len()))
