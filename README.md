@@ -2,6 +2,8 @@
 
 taggrammar reads a list of signal names, learns the rules the names follow, and points at the names that break them.
 
+In technical terms: a naming convention check for SCADA, PLC and historian tag lists. It finds typos and near-duplicate tags and maps old tag names to new ones for a migration.
+
 ## The problem, explained simply
 
 Every measurement in a plant has a name, called a tag, such as FIC-101.PV. A plant has thousands of them, and they follow house rules that were never written down, a bit like street addresses in a town. The lists are typed by many people over many years, so they collect slips: a letter O where a zero belongs, a missing dash, the same instrument entered twice in two spellings. A wrong name means a screen that shows nothing, or shows the wrong instrument. The work is at its worst when a control system is replaced, because someone must then match every old name to its new name by hand, line by line, in a spreadsheet. taggrammar learns the pattern from the list itself, shows the names that do not fit and the likely correction, and proposes the old-to-new matching with a note on how sure it is about each pair.
